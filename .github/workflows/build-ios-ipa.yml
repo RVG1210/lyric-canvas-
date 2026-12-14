@@ -62,6 +62,8 @@ jobs:
 
       - name: Package LyricCanvas-iOS.ipa
         run: |
+          plutil -p ios/build/Release-iphoneos/LyricCanvas.app/Info.plist | grep -q "NSSupportsLiveActivities"
+          plutil -p ios/build/Release-iphoneos/LyricCanvas.app/PlugIns/LyricCanvasWidget.appex/Info.plist | grep -q "com.apple.widgetkit-extension"
           mkdir -p ios/ipa/Payload
           cp -R ios/build/Release-iphoneos/LyricCanvas.app ios/ipa/Payload/
           cd ios/ipa

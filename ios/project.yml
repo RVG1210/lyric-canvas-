@@ -15,8 +15,6 @@ targets:
     type: application
     platform: iOS
     deploymentTarget: "16.2"
-    info:
-      path: LyricCanvas/Info.plist
     sources:
       - path: LyricCanvas
         excludes:
@@ -29,6 +27,8 @@ targets:
         buildPhase: resources
     settings:
       base:
+        INFOPLIST_FILE: LyricCanvas/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
         PRODUCT_BUNDLE_IDENTIFIER: com.ranveergulati.lyriccanvas.ios
         PRODUCT_NAME: LyricCanvas
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -42,8 +42,6 @@ targets:
     type: app-extension
     platform: iOS
     deploymentTarget: "16.2"
-    info:
-      path: LyricCanvasWidget/Info.plist
     sources:
       - path: LyricCanvasWidget
         excludes:
@@ -51,6 +49,8 @@ targets:
       - path: Shared
     settings:
       base:
+        INFOPLIST_FILE: LyricCanvasWidget/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
         PRODUCT_BUNDLE_IDENTIFIER: com.ranveergulati.lyriccanvas.ios.widget
         PRODUCT_NAME: LyricCanvasWidget
         SKIP_INSTALL: "YES"
