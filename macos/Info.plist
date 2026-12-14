@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+  <key>CFBundleExecutable</key>
+  <string>LyricCanvas</string>
+  <key>CFBundleIconFile</key>
+  <string>AppIcon</string>
+  <key>CFBundleIdentifier</key>
+  <string>com.ranveergulati.lyriccanvas</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundleName</key>
+  <string>Lyric Canvas</string>
+  <key>CFBundleDisplayName</key>
+  <string>Lyric Canvas</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>1.0.0</string>
+  <key>CFBundleVersion</key>
+  <string>1</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>13.0</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Lyric Canvas uses audio input when Live Bass Sync is enabled to pulse visuals and screen borders to your music.</string>
+  <key>NSScreenCaptureUsageDescription</key>
+  <string>Lyric Canvas uses silent ScreenCaptureKit audio capture to read Spotify's internal audio stream cleanly without room noise.</string>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>Lyric Canvas uses silent internal audio capture to sync visuals to Spotify even while wearing AirPods.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Lyric Canvas hosts a local Live VJ stage server on your Wi-Fi so your iPhone or other Macs can sync lyrics and visuals.</string>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+  </dict>
+</dict>
+</plist>

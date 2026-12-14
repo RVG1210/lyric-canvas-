@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #070709;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* Font families for typography styles (with crisp multilingual Mac & system fallbacks) */
+.font-display-sans {
+  font-family: 'Syne', 'Inter', 'Kohinoor Devanagari', 'Kohinoor Gurmukhi', 'Hiragino Sans', 'Apple SD Gothic Neo', 'PingFang SC', 'Geeza Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-condensed {
+  font-family: 'Bebas Neue', 'Impact', 'Kohinoor Devanagari', 'Kohinoor Gurmukhi', 'Hiragino Sans', 'Apple SD Gothic Neo', 'PingFang SC', sans-serif;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', 'Georgia', 'Kohinoor Devanagari', 'Kohinoor Gurmukhi', 'Hiragino Mincho ProN', 'AppleMyungjo', serif;
+}
+
+.font-didone {
+  font-family: 'Bodoni Moda', 'Playfair Display', 'Didot', 'Kohinoor Devanagari', 'Kohinoor Gurmukhi', 'Hiragino Mincho ProN', serif;
+}
+
+.font-sharpie {
+  font-family: 'Caveat', 'Marker Felt', 'Bradley Hand', cursive, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Hardware-accelerated helpers for 4K 60fps rendering */
+.gpu-layer {
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+/* Subtle CRT / editorial noise without layout thrash */
+.scanline-overlay {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+}
+
+@keyframes glitch-jitter-a {
+  0%, 100% {
+    transform: translate3d(-3px, 1px, 0);
+  }
+  25% {
+    transform: translate3d(4px, -2px, 0);
+  }
+  50% {
+    transform: translate3d(-2px, -1px, 0);
+  }
+  75% {
+    transform: translate3d(3px, 2px, 0);
+  }
+}
+
+@keyframes glitch-jitter-b {
+  0%, 100% {
+    transform: translate3d(3px, -1px, 0);
+  }
+  33% {
+    transform: translate3d(-4px, 2px, 0);
+  }
+  66% {
+    transform: translate3d(2px, 1px, 0);
+  }
+}
+
+.glitch-layer-cyan {
+  animation: glitch-jitter-a 180ms steps(2, end) infinite;
+}
+
+.glitch-layer-magenta {
+  animation: glitch-jitter-b 220ms steps(2, end) infinite;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marquee-scroll 18s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll 22s linear infinite reverse;
+}
+
+@keyframes orb-drift {
+  0%, 100% {
+    transform: translate3d(-8%, -6%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.12);
+  }
+}
+
+.animate-orb-drift {
+  animation: orb-drift 10s ease-in-out infinite;
+}
+
+@keyframes cd-spin {
+  from {
+    transform: rotate3d(0, 0, 1, 0deg);
+  }
+  to {
+    transform: rotate3d(0, 0, 1, 360deg);
+  }
+}
+
+.animate-cd-spin {
+  animation: cd-spin 9s linear infinite;
+}
+
+@keyframes grain-shift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-1.5%, 1%, 0); }
+  50% { transform: translate3d(1%, -1.5%, 0); }
+  75% { transform: translate3d(-1%, -1%, 0); }
+}
+
+.film-grain-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+  background-size: 4px 4px;
+  animation: grain-shift 220ms steps(2, end) infinite;
+  pointer-events: none;
+}
+
+/* Minimal scrollbar hidden */
+::-webkit-scrollbar {
+  display: none;
+}

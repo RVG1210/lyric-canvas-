@@ -1,0 +1,68 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies and build web stage
+        env:
+          VITE_SPOTIFY_CLIENT_ID: ${{ secrets.VITE_SPOTIFY_CLIENT_ID || 'ab5f5c1373864463b0d7b920b643dfd9' }}
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Prepare embedded iOS web assets & App Icon
+        run: |
+          rm -rf ios/LyricCanvas/web
+          mkdir -p ios/LyricCanvas/web
+          cp -R dist/. ios/LyricCanvas/web/
+          swift ios/make_ios_icon.swift ios/LyricCanvas/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
+
+      - name: Install XcodeGen & generate Xcode project
+        run: |
+          brew install xcodegen
+          cd ios
+          xcodegen generate --spec project.yml
+
+      - name: Build unsigned iOS app bundle
+        run: |
+          xcodebuild \
+            -project ios/LyricCanvas.xcodeproj \
+            -scheme LyricCanvas \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="${GITHUB_WORKSPACE}/ios/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package LyricCanvas-iOS.ipa
+        run: |
+          mkdir -p ios/ipa/Payload
+          cp -R ios/build/Release-iphoneos/LyricCanvas.app ios/ipa/Payload/
+          cd ios/ipa
+          zip -r -y ../LyricCanvas-iOS.ipa Payload
+
+      - name: Upload iOS IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LyricCanvas-iOS-IPA
+          path: ios/LyricCanvas-iOS.ipa
+          retention-days: 30

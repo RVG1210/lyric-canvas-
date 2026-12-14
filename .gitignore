@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.local
+*.local
+.DS_Store
+ios/build
+ios/ipa
+ios/LyricCanvas/web
+ios/*.xcodeproj

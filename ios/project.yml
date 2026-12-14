@@ -1,0 +1,57 @@
+name: LyricCanvas
+options:
+  bundleIdPrefix: com.ranveergulati
+  deploymentTarget:
+    iOS: "16.2"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    ENABLE_BITCODE: "NO"
+
+targets:
+  LyricCanvas:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.2"
+    info:
+      path: LyricCanvas/Info.plist
+    sources:
+      - path: LyricCanvas
+        excludes:
+          - Info.plist
+          - web
+          - "web/**"
+      - path: Shared
+      - path: LyricCanvas/web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ranveergulati.lyriccanvas.ios
+        PRODUCT_NAME: LyricCanvas
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - target: LyricCanvasWidget
+        embed: true
+        codeSign: false
+
+  LyricCanvasWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.2"
+    info:
+      path: LyricCanvasWidget/Info.plist
+    sources:
+      - path: LyricCanvasWidget
+        excludes:
+          - Info.plist
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ranveergulati.lyriccanvas.ios.widget
+        PRODUCT_NAME: LyricCanvasWidget
+        SKIP_INSTALL: "YES"
+        TARGETED_DEVICE_FAMILY: "1,2"
